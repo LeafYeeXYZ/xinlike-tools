@@ -11,4 +11,4 @@
 
 /offline/*
   Content-Disposition: attachment
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-transform

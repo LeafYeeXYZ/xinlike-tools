@@ -6,7 +6,8 @@ const app = new Hono<{ Bindings: Env }>()
 
 app.use('*', async (c, next) => {
   await next()
-  c.header('Cache-Control', 'no-store')
+  const isDownload = c.res.headers.has('Content-Disposition')
+  c.header('Cache-Control', isDownload ? 'no-store, no-transform' : 'no-store')
   c.header('X-Content-Type-Options', 'nosniff')
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
 })
@@ -51,7 +52,8 @@ app.get('/download/:id', async (c) => {
   if (!file.ok) return c.text('离线文件暂时不可用', 502)
   return new Response(file.body, {
     headers: {
-      'Content-Type': 'text/html; charset=utf-8',
+      // 按附件传输，避免边缘服务把统计脚本注入离线 HTML
+      'Content-Type': 'application/octet-stream',
       'Content-Disposition': `attachment; filename="${tool.id}.html"; filename*=UTF-8''${encodeURIComponent(tool.name)}.html`,
       'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
     },
