@@ -185,8 +185,13 @@
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
-  .tool-row {
+  .tool-row:not(:last-child) {
     border-bottom: 1px solid var(--rule);
+  }
+  @variant md {
+    .tool-row:nth-last-child(2):nth-child(odd) {
+      border-bottom: 0;
+    }
   }
   .open-arrow {
     transition: translate 0.2s ease;
