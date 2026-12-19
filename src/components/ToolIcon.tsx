@@ -29,38 +29,6 @@ const drawings = {
       <path d="M12 6v10m-5-5h10" stroke="#d69238" />
     </>
   ),
-  weather: (
-    <>
-      <circle cx="39" cy="24" r="13" fill="#ffd469" />
-      <path d="M39 4v3m14 3-2 3m8 11h-3M24 10l3 3M55 37l-3-2" />
-      <path fill="#bce4fc" d="M16 53A10 10 0 0 1 15 33a14 14 0 0 1 28 1 10 10 0 0 1 2 19Z" />
-      <path d="M16 37a5 5 0 0 0-5 5m9-10a9 9 0 0 1 8-7" stroke="white" />
-      <path d="M22 40v2m15-2v2m-10 2q3 4 6 0" />
-    </>
-  ),
-  pachinko: (
-    <>
-      <rect x="9" y="7" width="46" height="51" rx="4" fill="#afc7fb" />
-      <rect x="14" y="12" width="36" height="34" rx="1" fill="#f1f6ff" />
-      {[0, 1, 2].map((row) =>
-        [0, 1, 2].map((col) => (
-          <circle
-            key={row * 3 + col}
-            cx={20 + col * 10 + (row % 2) * 5}
-            cy={22 + row * 9}
-            r="1.5"
-            fill="#37558e"
-            strokeWidth="1"
-          />
-        )),
-      )}
-      <circle cx="33" cy="14" r="6" fill="#ff8873" />
-      <path d="M31 12h1" stroke="white" />
-      <path d="M14 46h12v7H14Z" fill="#ffe287" />
-      <path d="M26 46h12v7H26Z" fill="#ffa7ac" />
-      <path d="M38 46h12v7H38Z" fill="#95e2cd" />
-    </>
-  ),
   groups: (
     <>
       <path d="M5 44v-6a12 12 0 0 1 24 0v6z" fill="#efabcb" />

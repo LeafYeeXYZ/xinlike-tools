@@ -17,7 +17,7 @@ export function RollingDraw({
   const [index, setIndex] = useState(0)
   useEffect(() => {
     if (!deck.length) return
-    const timer = window.setInterval(() => setIndex((i) => (i + 1) % deck.length), 160)
+    const timer = window.setInterval(() => setIndex((i) => (i + 1) % deck.length), 80)
     return () => clearInterval(timer)
   }, [deck])
 

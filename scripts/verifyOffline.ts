@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 
 import { tools } from '../shared/tools.ts'
 
+const directory = '.cloudflare/output/v1/workers/default/assets/offline'
+const files = (await readdir(directory)).filter((file) => file.endsWith('.html'))
+assert.deepEqual(files.toSorted(), tools.map(({ id }) => `${id}.html`).toSorted())
+
 const license = await readFile('LICENSE', 'utf8')
 for (const { id, name } of tools) {
-  const path = `.cloudflare/output/v1/workers/default/assets/offline/${id}.html`
+  const path = `${directory}/${id}.html`
   const file = await readFile(path, 'utf8')
   assert.ok(file.includes(`<title>${name} · 心理课工具箱</title>`))
   assert.equal(file.match(/<\/script>/gi)?.length, 1)

@@ -47,4 +47,4 @@ pnpm exec cf deploy --dry-run --prebuilt --mode production
 
 生产环境使用 [xinlike-tools.leaf.place](https://xinlike-tools.leaf.place/), 由 `cloudflare.config.ts` 中的 `worker.domains` 管理, 关闭 `workers.dev`
 
-Workers Builds 只监听 `main` 分支, 在仓库根目录运行 `pnpm run ci`. 该命令检查格式、类型和 lint, 执行测试, 构建网站并验证六个独立 HTML. 全部通过后, 使用 `pnpm exec cf deploy --prebuilt --mode production` 发布同一份构建产物. 其他分支不自动发布预览版
+Workers Builds 只监听 `main` 分支, 在仓库根目录运行 `pnpm run ci`. 该命令检查格式、类型和 lint, 执行测试, 构建网站并验证每个工具的独立 HTML. 全部通过后, 使用 `pnpm exec cf deploy --prebuilt --mode production` 发布同一份构建产物. 其他分支不自动发布预览版

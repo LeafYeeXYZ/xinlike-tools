@@ -1,21 +1,20 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 
 import { findTool, tools } from '../shared/tools.ts'
 import { balance, checkBid, fitsCode, inventory } from '../src/lib/auction.ts'
 import { makeGroups, participants } from '../src/lib/groups.ts'
-import { ballRadius, floor, scoreLayout, simulate, summarize, width } from '../src/lib/pachinko.ts'
 import { formatTime, readDuration } from '../src/lib/timer.ts'
 import occupations from '../src/tools/occupation/occupations.json' with { type: 'json' }
 import values from '../src/tools/values/values.json' with { type: 'json' }
 
 await test('每个目录项均有明确的本地工具入口，外部站点不进入下载路径', () => {
-  assert.equal(new Set(tools.map((item) => item.id)).size, tools.length)
+  const entries = readdirSync('src/tools').filter((id) => existsSync(`src/tools/${id}/index.tsx`))
+  assert.deepEqual(entries.toSorted(), tools.map((tool) => tool.id).toSorted())
   for (const tool of tools) {
     assert.match(tool.id, /^[a-z]+(-[a-z]+)*$/)
     assert.equal(findTool(tool.id), tool)
-    assert.ok(existsSync(`src/tools/${tool.id}/index.tsx`))
   }
   for (const path of ['major', 'timer.js', '../timer', '__proto__', '']) {
     assert.equal(findTool(path), undefined)
@@ -96,28 +95,4 @@ await test('计时器校验时长和跨分钟显示', () => {
   assert.equal(formatTime(60), '01:00')
   assert.equal(formatTime(59), '00:59')
   assert.equal(formatTime(0), '00:00')
-})
-
-await test('覆盖边缘位置与正中碰撞，落点在槽内且计分与观测一致', () => {
-  const scores = scoreLayout()
-  assert.deepEqual(
-    scores.toSorted((a, b) => a - b),
-    [10, 10, 10, 10, 10, 20, 20, 20, 30, 50],
-  )
-  const counts = Array.from({ length: 10 }, () => 0)
-  let total = 0
-  let shots = 0
-  for (let aim = 0; aim <= 100; aim += 2) {
-    for (const velocity of [-75, -30, 0, 30, 75]) {
-      const { slot, path } = simulate(aim, velocity)
-      assert.ok(slot >= 0 && slot < 10)
-      assert.ok(path.every((p) => p.x >= ballRadius && p.x <= width - ballRadius))
-      assert.equal(path.at(-1)?.y, floor)
-      assert.ok(path.length < 600)
-      counts[slot]++
-      total += scores[slot]
-      shots++
-    }
-  }
-  assert.deepEqual(summarize(counts, scores), { shots, total, mean: total / shots })
 })

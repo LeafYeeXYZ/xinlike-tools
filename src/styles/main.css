@@ -342,10 +342,6 @@
       text-align: center;
     }
   }
-  .presentation .pachinko-layout {
-    max-width: clamp(58rem, 136dvh, 86rem);
-    margin-inline: auto;
-  }
   @media (height <= 820px) and (width >= 640px) {
     .tool-main {
       padding-top: 1.4rem;
@@ -354,10 +350,6 @@
     .tool-heading {
       font-size: 1.9rem;
       margin-bottom: 1.2rem;
-    }
-    .pachinko-layout {
-      max-width: clamp(56rem, 125dvh, 70rem);
-      margin-inline: auto;
     }
     .auction-stage .well {
       padding: 1.25rem;
