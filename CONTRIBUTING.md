@@ -45,4 +45,4 @@ vp preview
 pnpm exec cf deploy --dry-run --prebuilt --mode production
 ```
 
-配置与博客一样关闭 `workers.dev`. 发布时按需在 Cloudflare 配置独立域名或路由, 准备就绪后运行 `pnpm exec cf deploy --prebuilt --mode production`
+生产环境使用 [xinlike-tools.leaf.place](https://xinlike-tools.leaf.place/), 由 `cloudflare.config.ts` 中的 `worker.domains` 管理, 关闭 `workers.dev`. 预检通过后运行 `pnpm exec cf deploy --prebuilt --mode production` 发布刚构建的产物

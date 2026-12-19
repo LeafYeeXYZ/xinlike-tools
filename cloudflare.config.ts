@@ -7,6 +7,7 @@ export default defineConfig({
     compatibilityFlags: ['nodejs_compat', 'enable_request_signal'],
     entrypoint: './worker/index.ts',
     workersDev: false,
+    domains: ['xinlike-tools.leaf.place'],
     cache: {
       enabled: true,
     },

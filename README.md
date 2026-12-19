@@ -1,6 +1,6 @@
 # xinlike-tools
 
-中学心理健康教育课堂互动工具箱, 和 [xinlike-skills](https://github.com/LeafYeeXYZ/xinlike-skills) 配套使用
+[中学心理健康教育课堂互动工具箱](https://xinlike-tools.leaf.place/), 和 [xinlike-skills](https://github.com/LeafYeeXYZ/xinlike-skills) 配套使用
 
 ![小森在教室里和小猫一起看心情卡](./src/assets/classroom.webp)
 
