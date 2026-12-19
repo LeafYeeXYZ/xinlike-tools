@@ -1,0 +1,143 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpenText,
+  CircleHelp,
+  CodeXml,
+  Download,
+  Orbit,
+  Toolbox,
+} from 'lucide-react'
+
+import { tools } from '../../shared/tools'
+import illustration from '../assets/classroom.webp'
+import { DialogButton, DownloadLink, ThemeButton } from '../components/Controls'
+import { ToolIcon } from '../components/ToolIcon'
+
+export function Home() {
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <nav className="site-nav" aria-label="主导航">
+        <ThemeButton />
+        <div className="nav-set">
+          <a href="/" className="nav-control" aria-current="page">
+            <Toolbox size={16} />
+            工具箱
+          </a>
+          <a
+            href="https://major.leafyee.xyz"
+            className="nav-control"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="专业星云（独立网站）"
+          >
+            <Orbit size={16} />
+            专业星云
+            <ArrowUpRight size={13} />
+          </a>
+          <a
+            href="https://github.com/LeafYeeXYZ/xinlike-skills"
+            className="nav-control"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="心理课 Skills"
+          >
+            <BookOpenText size={16} />
+            Skills
+            <ArrowUpRight size={13} />
+          </a>
+        </div>
+        <a
+          className="nav-control square"
+          href="https://github.com/LeafYeeXYZ/xinlike-tools"
+          aria-label="GitHub 源码"
+          title="GitHub 源码"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <CodeXml size={18} />
+        </a>
+      </nav>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-14 sm:px-8 sm:pt-9">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:mb-7">
+          <h1 className="home-title text-[clamp(1.6rem,5vw,3rem)] leading-tight tracking-tight">
+            <span className="sr-only">心理课工具箱</span>
+            <span aria-hidden="true">
+              {Array.from('心理课工具箱').map((char, index) => (
+                <span key={char} style={{ animationDelay: `${index * 75}ms` }}>
+                  {char}
+                </span>
+              ))}
+              <span className="cursor">_</span>
+            </span>
+          </h1>
+          <DialogButton
+            className="text-link text-sm"
+            title="怎么离线使用"
+            label={
+              <>
+                <CircleHelp size={16} />
+                离线使用
+              </>
+            }
+          >
+            <div className="space-y-3">
+              <p>
+                点工具右侧的 <Download className="inline" size={17} aria-label="下载图标" />
+                ，或进入工具后点“离线下载”。每次下载一个独立的 HTML 文件。
+              </p>
+              <p>将文件拷贝到教室电脑，用浏览器打开即可。无需安装或联网，也可以直接投屏。</p>
+              <p>下载的是空白工具，不含当前课堂的记录。重新载入会清空本次活动。</p>
+            </div>
+          </DialogButton>
+        </div>
+        <img
+          className="bd w-full object-cover object-[50%_60%] max-sm:aspect-[2.15] sm:aspect-[3.95]"
+          alt="阳光洒进教室，小森举起两张心情卡和小猫打招呼"
+          src={illustration}
+          width="2172"
+          height="724"
+          fetchPriority="high"
+        />
+        <ul className="mt-3 grid gap-x-12 md:mt-5 md:grid-cols-2">
+          {tools.map((tool) => (
+            <li className="tool-row group flex min-w-0 items-center gap-1" key={tool.id}>
+              <a
+                href={`/tools/${tool.id}`}
+                className="flex min-w-0 flex-1 items-center gap-3 py-5 sm:gap-4 sm:py-6"
+              >
+                <ToolIcon id={tool.id} />
+                <div>
+                  <h2 className="flex items-center gap-2 text-lg font-bold sm:text-xl">
+                    {tool.name}
+                    <ArrowRight size={17} className="open-arrow" aria-hidden="true" />
+                  </h2>
+                  <p className="subtle mt-1 text-sm leading-relaxed text-balance">{tool.intro}</p>
+                </div>
+              </a>
+              <DownloadLink tool={tool} compact />
+            </li>
+          ))}
+        </ul>
+      </main>
+      <footer className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-gray-100 p-4 text-sm text-blue-950/80 dark:bg-slate-900 dark:text-blue-50/80">
+        <a
+          href="https://blog.leafyee.xyz"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:underline"
+        >
+          © 2026 小叶子 ↗
+        </a>
+        <a
+          href="https://github.com/LeafYeeXYZ/xinlike-tools"
+          className="hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          xinlike-tools ↗
+        </a>
+      </footer>
+    </div>
+  )
+}

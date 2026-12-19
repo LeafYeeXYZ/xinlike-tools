@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.cloudflare
+tmp
+.vscode
+.zed
+.pnpm-store
+
+# 日志
+logs
+*.log
+pnpm-debug.log*
+
+node_modules
+dist
+*.local
+*.tsbuildinfo
+
+# 编辑器目录与文件
+.idea
+.DS_Store
+*.sw?
