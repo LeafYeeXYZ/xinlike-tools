@@ -15,7 +15,7 @@
 | [随机分组](./src/tools/groups/)       | 按连续学号或自定义名单均衡分组, 不重复抽取汇报组     |
 | [课堂计时器](./src/tools/timer/)      | 预设或自定义时长, 暂停、延时并按需开启提示音         |
 
-[专业星云](https://major.leafyee.xyz) 由 [MajorStar](https://github.com/LeafYeeXYZ/MajorStar) 独立维护, 需要联网访问
+[专业星云](https://major-star.leaf.place/) 由 [MajorStar](https://github.com/LeafYeeXYZ/MajorStar) 独立维护, 需要联网访问
 
 ## 2 离线使用
 

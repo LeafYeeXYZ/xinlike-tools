@@ -41,7 +41,7 @@ export function Home() {
             工具箱
           </a>
           <a
-            href="https://major.leafyee.xyz"
+            href="https://major-star.leaf.place/"
             className="nav-control"
             target="_blank"
             rel="noopener noreferrer"
