@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "check": "cf workers types && vp fmt && vp lint",
+    "ci": "cf workers types && vp fmt --check && vp lint && vp run test && vp build && vp run verify:offline",
     "test": "node --test tests/*.test.ts",
     "verify:offline": "node scripts/verifyOffline.ts"
   },
