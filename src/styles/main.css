@@ -185,12 +185,6 @@
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
-  .home-title > [aria-hidden] > span:not(.cursor) {
-    animation: type-in 15ms both;
-  }
-  .cursor {
-    animation: blink 1s step-start 5;
-  }
   .tool-row {
     border-bottom: 1px solid var(--rule);
   }
@@ -284,19 +278,6 @@
   }
 }
 
-@keyframes type-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
 @media (max-width: 460px) {
   .site-nav {
     gap: 0.35rem;

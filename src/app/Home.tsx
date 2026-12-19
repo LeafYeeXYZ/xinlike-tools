@@ -14,6 +14,22 @@ import illustration from '../assets/classroom.webp'
 import { DialogButton, DownloadLink, ThemeButton } from '../components/Controls'
 import { ToolIcon } from '../components/ToolIcon'
 
+const words =
+  typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-CN', { granularity: 'word' }) : null
+
+function wrapIntro(intro: string) {
+  if (!words) return intro
+  return Array.from(words.segment(intro), ({ segment, index }) =>
+    segment.length > 1 ? (
+      <span className="whitespace-nowrap" key={index}>
+        {segment}
+      </span>
+    ) : (
+      segment
+    ),
+  )
+}
+
 export function Home() {
   return (
     <div className="flex min-h-dvh flex-col">
@@ -60,16 +76,8 @@ export function Home() {
       </nav>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-14 sm:px-8 sm:pt-9">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:mb-7">
-          <h1 className="home-title text-[clamp(1.6rem,5vw,3rem)] leading-tight tracking-tight">
-            <span className="sr-only">心理课工具箱</span>
-            <span aria-hidden="true">
-              {Array.from('心理课工具箱').map((char, index) => (
-                <span key={char} style={{ animationDelay: `${index * 75}ms` }}>
-                  {char}
-                </span>
-              ))}
-              <span className="cursor">_</span>
-            </span>
+          <h1 className="text-[clamp(1.6rem,5vw,3rem)] leading-tight tracking-tight">
+            心理课工具箱
           </h1>
           <DialogButton
             className="text-link text-sm"
@@ -112,7 +120,9 @@ export function Home() {
                     {tool.name}
                     <ArrowRight size={17} className="open-arrow" aria-hidden="true" />
                   </h2>
-                  <p className="subtle mt-1 text-sm leading-relaxed text-balance">{tool.intro}</p>
+                  <p className="subtle mt-1 max-w-[18em] text-sm leading-relaxed text-balance">
+                    {wrapIntro(tool.intro)}
+                  </p>
                 </div>
               </a>
               <DownloadLink tool={tool} compact />

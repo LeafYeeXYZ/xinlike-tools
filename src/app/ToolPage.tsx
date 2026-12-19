@@ -102,7 +102,6 @@ export function ToolPage({
       <main className="tool-main">
         <h1 className="tool-heading">
           {tool.name}
-          <span aria-hidden="true">_</span>
           {offline && !presenting && (
             <small className="subtle ml-3 align-middle text-sm font-normal">离线版</small>
           )}
